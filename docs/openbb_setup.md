@@ -157,3 +157,12 @@ If something that used to work has stopped:
 - **Empty results** — usually a symbol the provider doesn't carry. Check it on
   https://money.tmx.com for Canadian listings, and remember `tmx` covers
   Canada only.
+- **`403` and `unexpected mimetype: text/html` from `cdn-api.cboe.com`** — Cboe
+  puts its free delayed-quotes CDN behind Cloudflare, which turns away addresses
+  it does not like. Cloudflare decides that by address, so this shows up on
+  servers and cloud machines while a home connection is usually fine: checked
+  from a datacentre on 7 December 2026, nine requests over three symbols were
+  all refused, and the same calls worked from there through 16 November. If you
+  hit it on your own PC, `tmx` and `nasdaq` are unaffected; for US listings
+  there is no other keyless provider in OpenBB 5, so it means waiting it out or
+  using a keyed source.
